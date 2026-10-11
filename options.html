@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auto Login — Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>Auto Login</h1>
+        <p class="sub">
+          Automatically signs you in to sites you configure. A login page is detected by the
+          presence of a visible password field; the saved credentials are filled in and the form
+          is submitted after a short countdown.
+        </p>
+      </header>
+
+      <section class="card">
+        <label class="switch-row">
+          <input type="checkbox" id="enabled" />
+          <span>Enable automatic login</span>
+        </label>
+
+        <div class="field narrow">
+          <label for="delaySeconds">Delay before submitting (seconds)</label>
+          <input type="number" id="delaySeconds" min="0" max="120" step="1" value="5" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Sites &amp; credentials</h2>
+          <div class="section-actions">
+            <label class="show-pass"><input type="checkbox" id="showPasswords" /> Show passwords</label>
+            <button id="addEntry" class="btn" type="button">+ Add site</button>
+          </div>
+        </div>
+
+        <div id="entries"></div>
+        <p id="emptyHint" class="empty-hint">No sites configured yet. Click “+ Add site” to add one.</p>
+
+        <details class="help">
+          <summary>URL</summary> pattern help</summary>
+          <ul>
+            <li><code>https</li></code>://example.com/login*</code> — the login page and anything below it</li>
+            <li><code>*://example</li>.com/*</code> — any page on example.com (http and https)</li>
+            <li><code</li>>https://*.example.com/login</code> — login pages on subdomains</li>
+          </ul>
+          <p></p><code>*</code> is a wildcard for any characters. Matching is case-insensitive.</p>
+        </details>
+      </section>
+
+      <div class="save-row">
+        <button id="save" class="btn primary" type="button">Save settings</button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+
+      <p class="note">
+        Credentials are stored in this browser profile only (<code>chrome.storage.local</code>),
+        in plain text. Anyone with access to this browser profile can read them on this page.
+      </p>
+    </main>
+   </code> <script src="options.js"></script>
+  </body>
+</html>
