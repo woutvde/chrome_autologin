@@ -35,7 +35,12 @@
 
     const url = makeInput("entry-url", "text", entry.urlPattern, "https://example.com/login*");
     const user = makeInput("entry-user", "text", entry.username, "username or email");
-    const pass = makeInput("entry-pass", "password", entry.password, "password");
+    const pass = makeInput(
+      "entry-pass",
+      showPasswordsEl.checked ? "text" : "password",
+      entry.password,
+      "password"
+    );
     pass.setAttribute("autocomplete", "new-password");
 
     const removeBtn = document.createElement("button");
@@ -84,7 +89,10 @@
       }))
       .filter((entry) => entry.urlPattern); // rows without a pattern are dropped
 
-    const delaySeconds = Math.max(0, Math.min(120, parseInt(delayEl.value, 10) || 5));
+    const parsedDelay = delayEl.valueAsNumber;
+    const delaySeconds = Number.isFinite(parsedDelay)
+      ? Math.max(0, Math.min(120, Math.floor(parsedDelay)))
+      : 5;
     delayEl.value = String(delaySeconds);
 
     await chrome.storage.local.set({ enabled: enabledEl.checked, delaySeconds, entries });

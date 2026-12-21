@@ -87,7 +87,20 @@ popup.html/js        Toolbar popup (status + master toggle)
 styles.css           Shared styles for options page and popup
 tools/make_icons.py  Regenerates icons/ (pure stdlib Python)
 icons/               Generated PNG icons
+tests/               Dependency-free JavaScript and Python regression tests
 ```
+
+## Tests
+
+Run the JavaScript behavior tests and the markup/asset tests with:
+
+```sh
+node --test tests/*.test.js
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+There is no build step. To try the extension, load this directory as an unpacked
+extension as described above.
 
 ## Limitations
 
