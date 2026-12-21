@@ -90,7 +90,7 @@
   const findSubmitControl = (form) => {
     const controls = Array.from(
       form.querySelectorAll('button, input[type="submit"], input[type="button"]')
-    );
+    ).filter((el) => !el.disabled);
     const submit = controls.find((el) => (el.type || "").toLowerCase() === "submit");
     if (submit) return submit;
     return (
@@ -130,13 +130,13 @@
       document.querySelectorAll(
         'button, input[type="submit"], input[type="button"], a[role="button"]'
       )
-    );
+    ).filter((el) => !el.disabled);
     const label = (el) => (el.textContent || el.value || "").trim();
     return (
       controls.find(
         (el) =>
           isVisible(el) &&
-          /log\\s?in|sign\\s?in|submit|continue|anmelden|connexion|inloggen/i.test(label(el))
+          /log\s?in|sign\s?in|submit|continue|anmelden|connexion|inloggen/i.test(label(el))
       ) ||
       controls.find((el) => isVisible(el) && (el.type || "").toLowerCase() === "submit") ||
       null
@@ -329,7 +329,7 @@
     timerId = setInterval(tick, 1000);
 
     // If the user starts interacting with the form themselves, stand down.
-    const guardEls = [usernameInput, passwordInput].filter(Boolean);
+    const guardEls = [form, usernameInput, passwordInput, fallbackControl].filter(Boolean);
     const cancelOnInteraction = () => finish(false);
     const onEscape = (event) => {
       if (event.key === "Escape") finish(false);
